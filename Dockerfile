@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Build stage
-FROM golang:1.26.8-alpine AS builder
+FROM golang:1.26.11-alpine AS builder
 
 ENV GOTOOLCHAIN=auto CGO_ENABLED=0
 
@@ -24,7 +24,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags="-s -w" -o /app/caddy ./cmd/caddy
 
 # Runtime stage
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates wget \
     && adduser -D -H -u 10001 nuts \
